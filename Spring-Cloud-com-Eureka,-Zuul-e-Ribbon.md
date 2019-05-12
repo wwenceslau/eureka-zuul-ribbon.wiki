@@ -11,7 +11,7 @@ Projeto utilizando os recursos do framework Spring Cloud para construir aplicati
 
 ![Gateway Server](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Gateway%20server%20yml.png)
 
-![Order Service yml](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20yml.png)
+![Order Service yml](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20yml%20file.png)
 
 ![Order service application](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20Application.png)
 
