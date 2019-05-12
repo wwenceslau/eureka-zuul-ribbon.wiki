@@ -7,8 +7,6 @@ Projeto utilizando os recursos do framework Spring Cloud para construir aplicati
 
 ![Eureka 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server.png)
 
-![Eureka 2](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server2.png)
-
 ![Run Config Change](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Change%20Port.png)
 
 ![Gateway Server](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Gateway%20server%20yml.png)
@@ -19,11 +17,13 @@ Projeto utilizando os recursos do framework Spring Cloud para construir aplicati
 
 ![Order controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Controller.png)
 
-![Customer Controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Customer%20Controller.png)
-
 ![Order port 3333](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%203333.png)
 
 ![Order port 3334](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%203334.png)
+
+![Eureka 2](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server2.png)
+
+![Customer Controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Customer%20Controller.png)
 
 ![Order port 8101](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%208101%20called%20customer.png)
 
