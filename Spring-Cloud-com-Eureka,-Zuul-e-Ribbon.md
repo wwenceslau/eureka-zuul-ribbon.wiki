@@ -30,13 +30,14 @@ Para resolver os problemas do balanceamento de cargas tradicional, foi criado o 
 
 Sabemos que na arquitetura de microsserviços, temos que desenvolver vários microsserviços e cada um deles poderá ter múltiplas instâncias no ecossistema, para garantir a máxima performance do ambiente. A complexidade de gerenciar essas várias instâncias foi superada utilizando o **padrão de registro e descoberta**. No nosso projeto, utilizamos o **Eureka da Netflix**, mas no framework **Spring Cloud** temos ainda o `Consul`, `Zookeeper`, entre outros. 
 
-Para um microsserviço se comunicar com outro, geralmente procura o registro desse serviço usando o cliente de descoberta, onde o servidor Eureka retorna a lista de todas as instâncias do microsserviço de destino para o requisitante. Então, fica na responsabilidade do serviço requisitante escolher para qual instância enviar a solicitação.
+Para um microsserviço se comunicar com outro, geralmente procura o registro desse serviço usando o cliente de descoberta, onde o servidor Eureka, retorna a lista de todas as instâncias do microsserviço de destino ao requisitante. Então, fica na responsabilidade do microsserviço requisitante escolher para qual instância enviar a solicitação.
 
-É aqui, onde entra o `balanceamento de carga do lado do cliente` que automaticamente lida com as complexidades em torno dessa situação e delega à instância apropriada de maneira balanceada.
+É aqui, onde entra o **balanceamento de carga do lado do cliente** que automaticamente lida com as complexidades em torno dessa situação e delega à instância apropriada de maneira balanceada.
 
 Como estamos utilizando o **Zuul API Gateway** e ele usa internamente o **Ribbon Load Balancer**, não há quase nada que precise ser feito para que esse balanceador de carga funcione.
 
-Para entender como funciona os servidores de **descoberta **e **Gateway**, visite a [Wiki](https://github.com/wwenceslau/spring-cloud/wiki/Spring-Cloud---Objetivo) do meu repositório do demonstração **Spring Cloud**.
+Para entender como funciona os servidores de **descoberta** e **Gateway**, visite a [Wiki](https://github.com/wwenceslau/spring-cloud/wiki/Spring-Cloud---Objetivo) do meu repositório do demonstração **Spring Cloud**.
+
 
 
 
