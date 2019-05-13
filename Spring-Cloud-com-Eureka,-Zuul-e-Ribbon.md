@@ -38,7 +38,7 @@ Como estamos utilizando o **Zuul API Gateway** e ele usa internamente o **Ribbon
 
 Para entender como funciona os servidores de **descoberta** e **Gateway**, visite a [Wiki](https://github.com/wwenceslau/spring-cloud/wiki/Spring-Cloud---Objetivo) do meu repositório do demonstração **Spring Cloud**.
 
-
+## Vamos ao projeto
 
 
 ![Eureka 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server.png)
