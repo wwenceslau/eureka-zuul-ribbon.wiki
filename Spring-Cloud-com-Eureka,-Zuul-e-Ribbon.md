@@ -16,16 +16,27 @@ Construímos as seguintes aplicações:
 
 Aqui veremos como fazer as configurações básicas para que essas aplicações trabalhem em conjunto utilizando os recursos do **Ribbon** que é um balanceador de carga do lado do cliente, que lhe dá muito mais controle sobre o comportamento de clientes HTTP e TCP.
 
-### Balanceamento de Carga
+### Balanceamento de Carga : Tradicional
 
 Para garantir um ambiente satisfatório e otimizado, o tráfego de entrada de rede em uma nuvem é distribuído por um grupo de serviços. Esses serviços de back-end são referidos como farm de servidores ou pool de servidores. Com mais distribuição entre os servidores, há menos chances de lentidão devido a um servidor ficar sobrecarregado.
 
-Aplicações que tem alto tráfego, atendendo a milhares ou até milhões de solicitações diariamente, utilizam o recurso de balanceamento de carga que impede os servidores ficarem sobrecarregados quando há um estouro de solicitações. Um balanceador de carga envia solicitações para servidores que podem lidar com eficiência para maximizar a velocidade e o desempenho.
+Aplicações que tem alto tráfego, atendendo a milhares ou até milhões de solicitações diariamente, utilizam o recurso de balanceamento de carga que impede os servidores ficarem sobrecarregados quando há um estouro de solicitações. Um balanceador de carga envia estas solicitações de forma distribuída para servidores, que podem respondê-las com a máxima velocidade e desempenho.
 
-Na sua maioria, esses recursos são implementados e configurados incluindo novos servidores no ambiente e tem o seu endereço IP e Porta registrados no lado do servidor de forma manual, o que deixa o processo trabalhoso e propenso a falhas por alguma configuração errada.
+Na sua maioria, esses recursos são implementados e configurados, incluindo novos servidores no ambiente e tem o seu endereço IP e Porta registrados no lado do servidor de forma manual, o que deixa o processo trabalhoso e propenso a falhas, por alguma configuração errada.
 
 ### Balanceador de Carga do Lado do Cliente: Ribbon
 
+Para resolver os problemas do balanceamento de cargas tradicional, foi criado o balanceamento de carga do lado do cliente como componentes incorporados e agrupados em aplicativos no ambiente distribuído na nuvem, assim não precisamos implementá-los em servidores separados.
+
+Sabemos que na arquitetura de microsserviços, temos que desenvolver vários microsserviços e cada um deles poderá ter múltiplas instâncias no ecossistema, para garantir a máxima performance do ambiente. A complexidade de gerenciar essas várias instâncias foi superada utilizando o **padrão de registro e descoberta**. No nosso projeto, utilizamos o **Eureka da Netflix**, mas no framework **Spring Cloud** temos ainda o `Consul`, `Zookeeper`, entre outros. 
+
+Para um microsserviço se comunicar com outro, geralmente procura o registro desse serviço usando o cliente de descoberta, onde o servidor Eureka retorna a lista de todas as instâncias do microsserviço de destino para o requisitante. Então, fica na responsabilidade do serviço requisitante escolher para qual instância enviar a solicitação.
+
+É aqui, onde entra o `balanceamento de carga do lado do cliente` que automaticamente lida com as complexidades em torno dessa situação e delega à instância apropriada de maneira balanceada.
+
+Como estamos utilizando o **Zuul API Gateway** e ele usa internamente o **Ribbon Load Balancer**, não há quase nada que precise ser feito para que esse balanceador de carga funcione.
+
+Para entender como funciona os servidores de **descoberta **e **Gateway**, visite a [Wiki](https://github.com/wwenceslau/spring-cloud/wiki/Spring-Cloud---Objetivo) do meu repositório do demonstração **Spring Cloud**.
 
 
 
