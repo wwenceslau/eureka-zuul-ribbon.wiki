@@ -16,6 +16,18 @@ Construímos as seguintes aplicações:
 
 Aqui veremos como fazer as configurações básicas para que essas aplicações trabalhem em conjunto utilizando os recursos do **Ribbon** que é um balanceador de carga do lado do cliente, que lhe dá muito mais controle sobre o comportamento de clientes HTTP e TCP.
 
+### Balanceamento de Carga
+
+Para garantir um ambiente satisfatório e otimizado, o tráfego de entrada de rede em uma nuvem é distribuído por um grupo de serviços. Esses serviços de back-end são referidos como farm de servidores ou pool de servidores. Com mais distribuição entre os servidores, há menos chances de lentidão devido a um servidor ficar sobrecarregado.
+
+Aplicações que tem alto tráfego, atendendo a milhares ou até milhões de solicitações diariamente, utilizam o recurso de balanceamento de carga que impede os servidores ficarem sobrecarregados quando há um estouro de solicitações. Um balanceador de carga envia solicitações para servidores que podem lidar com eficiência para maximizar a velocidade e o desempenho.
+
+Na sua maioria, esses recursos são implementados e configurados incluindo novos servidores no ambiente e tem o seu endereço IP e Porta registrados no lado do servidor de forma manual, o que deixa o processo trabalhoso e propenso a falhas por alguma configuração errada.
+
+### Balanceador de Carga do Lado do Cliente: Ribbon
+
+
+
 
 ![Eureka 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server.png)
 
