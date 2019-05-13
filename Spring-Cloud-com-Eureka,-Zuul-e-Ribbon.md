@@ -42,7 +42,7 @@ Para entender como funciona os servidores de **descoberta** e **Gateway**, visit
 
 No nosso projeto, estaremos criando dois microsserviços, um de **Pedidos** `(order-service)` e outro de **Clientes** `(customer-service)`, onde ao subirmos duas instâncias de cada um desses, serão registrados no servidor de descoberta e ficarão disponíveis para serem utilizados, sendo chamados pelos clientes através do nosso servidor de gateway zuul.
 
-Será o **Zuul** que terá internamente o **Ribbon** configurado, onde este será responsável por encaminhar a solicitação dos clientes para o microsserviço requisitado.
+Será o **Zuul** que internamente terá o **Ribbon** configurado, onde este será responsável por encaminhar a solicitação dos clientes para o microsserviço requisitado, utilizando o algoritmo [Round-robin](https://pt.wikipedia.org/wiki/Round-robin).
 
 
 ![Eureka 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server.png)
