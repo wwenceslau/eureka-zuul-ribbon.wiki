@@ -20,7 +20,7 @@ Aqui veremos como fazer as configurações básicas para que essas aplicações 
 
 Para garantir um ambiente satisfatório e otimizado, o tráfego de entrada de rede em uma nuvem é distribuído por um grupo de serviços. Esses serviços de back-end são referidos como farm de servidores ou pool de servidores. Com mais distribuição entre os servidores, há menos chances de lentidão devido a um servidor ficar sobrecarregado.
 
-Aplicações que tem alto tráfego, atendendo a milhares ou até milhões de solicitações diariamente, utilizam o recurso de balanceamento de carga que impede os servidores ficarem sobrecarregados quando há um estouro de solicitações. Um balanceador de carga envia estas solicitações de forma distribuída para servidores, que podem respondê-las com a máxima velocidade e desempenho.
+Aplicações que tem elevado grau de solicitações diariamente, utilizam o recurso de balanceamento de carga que impede os servidores ficarem sobrecarregados quando há um estouro de solicitações. Um balanceador de carga envia estas solicitações de forma distribuída para servidores, que podem respondê-las com a máxima velocidade e desempenho.
 
 Na sua maioria, esses recursos são implementados e configurados, incluindo novos servidores no ambiente e tem o seu endereço IP e Porta registrados no lado do servidor de forma manual, o que deixa o processo trabalhoso e propenso a falhas, por alguma configuração errada.
 
@@ -39,6 +39,10 @@ Como estamos utilizando o **Zuul API Gateway** e ele usa internamente o **Ribbon
 Para entender como funciona os servidores de **descoberta** e **Gateway**, visite a [Wiki](https://github.com/wwenceslau/spring-cloud/wiki/Spring-Cloud---Objetivo) do meu repositório do demonstração **Spring Cloud**.
 
 ## Vamos ao projeto
+
+No nosso projeto, estaremos criando dois microsserviços, um de **Pedidos** `(order-service)` e outro de **Clientes** `(customer-service)`, onde ao subirmos duas instâncias de cada um desses, serão registrados no servidor de descoberta e ficarão disponíveis para serem utilizados, sendo chamados pelos clientes através do nosso servidor de gateway zuul.
+
+Será o **Zuul** que terá internamente o **Ribbon** configurado, onde este será responsável por encaminhar a solicitação dos clientes para o microsserviço requisitado.
 
 
 ![Eureka 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server.png)
