@@ -42,16 +42,21 @@ Para entender como funciona os servidores de **descoberta** e **Gateway**, visit
 
 No nosso projeto, estaremos criando dois microsserviços, um de **Pedidos** `(order-service)` e outro de **Clientes** `(customer-service)`, onde ao subirmos duas instâncias de cada um desses, serão registrados no servidor de descoberta e ficarão disponíveis para serem utilizados, sendo chamados pelos clientes através do nosso servidor de gateway zuul.
 
-Será o **Zuul** que internamente terá o **Ribbon** configurado, onde este será responsável por encaminhar a solicitação dos clientes para o microsserviço requisitado, utilizando o algoritmo [Round-robin](https://pt.wikipedia.org/wiki/Round-robin).
+Será o **Eureka** que terá o **Ribbon** incorporado, mas será através do **Zuul**, que irá carregar a lista das instâncias disponíveis no servidor de descoberta, o encaminhamento das solicitações dos clientes para o microsserviço requisitado, e será utilizando internamente o algoritmo [Round-robin](https://pt.wikipedia.org/wiki/Round-robin) pelo Ribbon para escalar qual das instâncias atenderá ao chamado.
+
+
+## Configurando o serviço de pedido
+
+![Order Service yml](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20yml%20file.png)
+
+No arquivo de configuração do serviço de pedidos...
+
+
 
 
 ![Eureka 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server.png)
 
 ![Run Config Change](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Change%20Port.png)
-
-![Gateway Server](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Gateway%20server%20yml.png)
-
-![Order Service yml](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20yml%20file.png)
 
 ![Order service application](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20Application.png)
 
