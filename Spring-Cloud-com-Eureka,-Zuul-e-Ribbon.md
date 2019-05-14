@@ -45,11 +45,18 @@ No nosso projeto, estaremos criando dois microsserviços, um de **Pedidos** `(or
 Será o **Eureka** que terá o **Ribbon** incorporado, mas será através do **Zuul**, que irá carregar a lista das instâncias disponíveis no servidor de descoberta, o encaminhamento das solicitações dos clientes para o microsserviço requisitado, e será utilizando internamente o algoritmo [Round-robin](https://pt.wikipedia.org/wiki/Round-robin) pelo Ribbon para escalar qual das instâncias atenderá ao chamado.
 
 
-## Configurando o serviço de pedido
+## Configurando os microsserviços
 
 ![Order Service yml](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20yml%20file.png)
 
-No arquivo de configuração do serviço de pedidos...
+No arquivo de configuração dos microsserviços de pedidos e clientes, devemos adicionar os seguintes parâmetros:
+
+1. Definindo a propriedade `ribbon.eureka.enabled` para `true` ativar explicitamente o uso do **Ribbon** no Eureka, servidor de descoberta;
+2. Definindo a propriedade `ribbon.ServerListRefreshInterval` informamos o intervalo para atualizar a lista de servidores da origem;
+3. Definindo a propriedade `ribbon.ConnectTimeout` informamos o tempo limite usado pelo Apache HttpClient;
+4. Definindo a propriedade `ribbon.ReadTimeout` informamos o tempo limite de leitura usado pelo Apache HttpClient;
+
+Além dessas propriedades que foram incluídas, a propriedade relacionada a porta `server.port` que será usada no servidor deve ser ajustada para `${PORT:0}`. Desta forma poderá identificar se o valor para a porta foi informado no momento da inicialização da aplicação ou se será definida aleatoriamente e automaticamente pelo eureka no momento do registro.
 
 
 
