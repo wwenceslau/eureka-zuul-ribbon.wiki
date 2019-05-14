@@ -107,10 +107,17 @@ Novamente, utilizando o **Run Configuration** do STS, podemos iniciar o microsse
 
 No dashboard do eureka, veremos para o microsserviço de cliente, um endpoint para cada porta informada, separadas por vírgula. Além disso, observe que o contador de **AMIs** do microsserviço aumentou, onde temos dois **AMIs** em execução.
 
-Nos certificando de consumir os recursos dos microsserviços através do **Zuul**, executando através do browser o endpoint `http://localhost:8763/**customer-service**/customer/order/active`, estamos consumindo o microsserviço de pedido através do microsserviço de cliente e observamos abaixo que as portas mudam de acordo com a execução da requisição da mesma forma, indicando que o balanceamento de carga está funcionando. 
+Nos certificando de consumir os recursos dos microsserviços através do **Zuul**, executando através do browser o endpoint http://localhost:8763/**customer-service**/customer/order/active, estamos consumindo o microsserviço de pedido através do microsserviço de cliente e observamos abaixo que as portas mudam de acordo com a execução da requisição da mesma forma, indicando que o balanceamento de carga está funcionando. 
 
 ![Order port 8101](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%208101%20called%20customer.png)
 
 ![Order port 8102](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%208102%20called%20customer.png)
+
+
+### Eureka com portas aleatórias
+
+Quando usamos o **server.port=0** para atribuir um número de porta aleatório a um microsserviço, ao iniciar várias instâncias do mesmo microsserviço, todas as solicitações são roteadas para o mesmo número de porta que é 0, porque o número da porta aleatória está sendo atribuído ao microsserviço depois de registrado no eureka. Como consequência, cada instância iniciada com o mesmo nome e o mesmo server.port=0 simplesmente substitui um registro anterior no eureka.
+
+Para evitar esse efeito, adicione a seguinte propriedade **instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}** ao seu arquivo de propriedades, para que cada instância que inicialize tenha um ID de instância exclusivo.
 
 Em construção
