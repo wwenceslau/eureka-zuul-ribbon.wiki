@@ -120,4 +120,12 @@ Quando usamos o **server.port=0** para atribuir um número de porta aleatória a
 
 Para evitar esse efeito, adicione a seguinte propriedade **eureka.instance.instance-id= ${spring.application.name}:${spring.application.instance_id:${random.value}}** ao seu arquivo de propriedades, para que cada instância que inicialize tenha um ID de instância exclusivo.
 
+![Run Configuration Identifier](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Identifier.png)
+
+![Eureka Server 3](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server3.png)
+
+![Order service identificador 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20identificador%208101.png)
+
+![Order service identificador 2](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20identificador%208102.png)
+
 Em construção
