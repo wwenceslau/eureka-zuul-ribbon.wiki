@@ -116,8 +116,8 @@ Nos certificando de consumir os recursos dos microsserviços através do **Zuul*
 
 ### Eureka com portas aleatórias
 
-Quando usamos o **server.port=0** para atribuir um número de porta aleatório a um microsserviço, ao iniciar várias instâncias do mesmo microsserviço, todas as solicitações são roteadas para o mesmo número de porta que é 0, porque o número da porta aleatória está sendo atribuído ao microsserviço depois de registrado no eureka. Como consequência, cada instância iniciada com o mesmo nome e o mesmo server.port=0 simplesmente substitui um registro anterior no eureka.
+Quando usamos o **server.port=0** para atribuir um número de porta aleatória a um microsserviço, ao iniciar várias instâncias do mesmo microsserviço, todas as solicitações são roteadas para o mesmo número de porta que é **0**, porque o número da porta aleatória está sendo atribuído ao microsserviço depois de registrado no eureka. Como consequência, cada instância iniciada com o mesmo nome e o mesmo server.port=0 simplesmente substitui o registro anterior no eureka.
 
-Para evitar esse efeito, adicione a seguinte propriedade **instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}** ao seu arquivo de propriedades, para que cada instância que inicialize tenha um ID de instância exclusivo.
+Para evitar esse efeito, adicione a seguinte propriedade **eureka.instance.instance-id= ${spring.application.name}:${spring.application.instance_id:${random.value}}** ao seu arquivo de propriedades, para que cada instância que inicialize tenha um ID de instância exclusivo.
 
 Em construção
