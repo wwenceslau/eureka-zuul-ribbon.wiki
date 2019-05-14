@@ -90,14 +90,13 @@ Se nenhum valor for informado para a porta, o eureka irá incluir aleatoriamente
 
 No dashboard do eureka, veremos para o microsserviço de pedido, um endpoint para cada porta informada, separadas por vírgula. Além disso, observe que o contador de **AMIs** do microsserviço aumentou, onde temos dois **AMIs** em execução. Se uma nova instância iniciar em uma porta diferente, o contador de **AMIs** aumentará novamente.
 
-
-
-
-
+Nos certificando de consumir os recursos dos microsserviços, executando através do browser o endpoint `http://localhost:8763/order-service/order/active`, observamos abaixo que as portas mudam de acordo com a execução da requisição, indicando que o balanceamento de carga está funcionando. 
 
 ![Order port 3333](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%203333.png)
 
 ![Order port 3334](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%203334.png)
+
+******
 
 ![Eureka 2](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server2.png)
 
