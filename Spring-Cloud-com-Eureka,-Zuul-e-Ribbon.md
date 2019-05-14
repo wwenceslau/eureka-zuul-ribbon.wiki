@@ -136,4 +136,11 @@ Nos certificando de consumir os recursos dos microsserviços através do **Zuul*
 
 ![Order service identificador 2](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20identificador%208102.png)
 
+Para ter acesso a todos os fontes relacionados ao projeto, acessem o repositório no [GitHub](https://github.com/wwenceslau/eureka-zuul-ribbon).
 
+Referências:
+**Spring Cloud:** https://spring.io/projects/spring-cloud
+
+**NetFlix OSS:** https://github.com/Netflix
+
+**NetFlix/Ribbon:** https://github.com/Netflix/ribbon/wiki
