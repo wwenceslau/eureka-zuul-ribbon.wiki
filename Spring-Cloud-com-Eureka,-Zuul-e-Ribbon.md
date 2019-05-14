@@ -96,11 +96,18 @@ Nos certificando de consumir os recursos dos microsserviços através do **Zuul*
 
 ![Order port 3334](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%203334.png)
 
-******
+
+Continuando com o desenvolvimento do projeto, agora ajustamos o microsserviço de cliente incluindo o consumo do microsserviço de pedido e da mesma forma, garantimos que a requisição deve ser realizada também pelo Zuul.
+
+![Customer Controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Customer%20Controller.png)
+
+Novamente, utilizando o **Run Configuration** do STS, podemos iniciar o microsserviço de cliente, informando portas diferentes para cada instância, incluindo a propriedade **PORT** com os valores para as portas que devem ser usadas.
 
 ![Eureka 2](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server2.png)
 
-![Customer Controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Customer%20Controller.png)
+No dashboard do eureka, veremos para o microsserviço de cliente, um endpoint para cada porta informada, separadas por vírgula. Além disso, observe que o contador de **AMIs** do microsserviço aumentou, onde temos dois **AMIs** em execução.
+
+Nos certificando de consumir os recursos dos microsserviços através do **Zuul**, executando através do browser o endpoint `http://localhost:8763/**customer-service**/customer/order/active`, estamos consumindo o microsserviço de pedido através do microsserviço de cliente e observamos abaixo que as portas mudam de acordo com a execução da requisição da mesma forma, indicando que o balanceamento de carga está funcionando. 
 
 ![Order port 8101](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%208101%20called%20customer.png)
 
