@@ -68,10 +68,25 @@ Após realizar as configurações será necessário alterar a classe **OrderServ
 
 Na classe de controlador do pedido e do cliente, **OrderController.java** e **CustomerController.java** respectivamente, vamos fazer a injeção de dependência do spring para o `RestTemplate `também informando a anotação `@LoadBalanced`.
 
+### Vamos aos primeiros testes
+
+Para prosseguir com os testes, garanta que os passos iniciais devem ser executados e as aplicações estejam rodando perfeitamente:
+1. Iniciar o servidor de configurações `config-server`;
+2. Iniciar o servidor de descoberta `discovery-server`;
+3. Iniciar o servidor de proxy `gateway-server`;
+
+Com todas essas aplicações rodando adequadamente, poderemos enviar solicitações HTTP para os microsserviços através do Zuul API Gateway.
+
+
+![Run Config Change](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Change%20Port.png)
+
+Agora, utilizando o **Run Configuration** do STS, podemos iniciar o microsserviço de pedido informando portas diferentes para cada instância. Incluindo a propriedade **PORT** com os valores para as portas que devem ser usadas.
+Se nenhum valor for informado para a porta, o eureka irá informar aleatoriamente uma porta para cada instância do microsserviço. Falaremos mais sobre isso posteriormente.
+
 
 ![Eureka 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server.png)
 
-![Run Config Change](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Change%20Port.png)
+
 
 
 
