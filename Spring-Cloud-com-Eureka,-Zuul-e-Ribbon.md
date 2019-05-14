@@ -59,15 +59,23 @@ No arquivo de configuração dos microsserviços de pedidos e clientes, devemos 
 Além dessas propriedades que foram incluídas, a propriedade relacionada a porta `server.port` que será usada no servidor deve ser ajustada para `${PORT:0}`. Desta forma poderá identificar se o valor para a porta foi informado no momento da inicialização da aplicação ou se será definida aleatoriamente e automaticamente pelo eureka no momento do registro.
 
 
+![Order service application](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20Application.png)
+
+Após realizar as configurações será necessário alterar a classe **OrderServiceApplication.java** e **CustomerServiceApplication.java**, incluindo o bean do `RestTemplate `e adicionando a anotação `@LoadBalanced`. Isso informa ao **Spring Cloud** que queremos aproveitar o suporte ao balanceamento de carga fornecido, neste caso, pelo **Ribbon**.
+
+
+![Order controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Controller.png)
+
+Na classe de controlador do pedido e do cliente, **OrderController.java** e **CustomerController.java** respectivamente, vamos fazer a injeção de dependência do spring para o `RestTemplate `também informando a anotação `@LoadBalanced`.
 
 
 ![Eureka 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server.png)
 
 ![Run Config Change](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Change%20Port.png)
 
-![Order service application](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20Application.png)
 
-![Order controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Controller.png)
+
+
 
 ![Order port 3333](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%203333.png)
 
