@@ -122,10 +122,18 @@ Para evitar esse efeito, adicione a seguinte propriedade **eureka.instance.insta
 
 ![Run Configuration Identifier](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Identifier.png)
 
+Agora, utilizando o Run Configuration do STS, podemos iniciar o microsserviço de pedido, sem informar portas diferentes para cada instância e sim permanecer o valor **0** como número das portas.
+
 ![Eureka Server 3](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server3.png)
+
+No dashboard do eureka, veremos para o microsserviço de pedido, um endpoint para cada porta aleatória é identificada, separadas por vírgula. Além disso, observe que o contador de **AMIs** do microsserviço aumentou, onde temos dois **AMIs** em execução.
+
+Se executarmos os mesmos testes anteriores, sempre retornaria o **0** como número da porta, mesmo que o balanceamento de carga esteja em funcionamento. Para resolver o problema, criamos uma propriedade para receber um identificador para cada instância, independente do eureka.
+
+Nos certificando de consumir os recursos dos microsserviços através do **Zuul**, executando através do browser o endpoint `http://localhost:8763/order-service/order/active`, observamos abaixo que os identificadores mudam de acordo com a execução da requisição, indicando que o balanceamento de carga está funcionando, mesmo que internamente no eureka, as portas estão registradas com zero. 
 
 ![Order service identificador 1](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20identificador%208101.png)
 
 ![Order service identificador 2](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20identificador%208102.png)
 
-Em construção
+
