@@ -125,7 +125,7 @@ Para evitar esse efeito, adicione a seguinte propriedade **eureka.instance.insta
 
 ![Run Configuration Identifier](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Identifier.png)
 
-Agora, utilizando o Run Configuration do STS, podemos iniciar o microsserviço de pedido, sem informar portas diferentes para cada instância e sim permanecer o valor **0** como número das portas.
+Agora, utilizando o **Run Configuration** do STS, podemos iniciar o microsserviço de pedido, sem informar portas diferentes para cada instância e sim permanecer o valor **0** como número das portas.
 
 ![Eureka Server 3](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server3.png)
 
