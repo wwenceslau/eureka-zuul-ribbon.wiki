@@ -117,9 +117,11 @@ Nos certificando de consumir os recursos dos microsserviços através do **Zuul*
 
 ### Eureka com portas aleatórias
 
-Quando usamos o **server.port=0** para atribuir um número de porta aleatória a um microsserviço, ao iniciar várias instâncias do mesmo microsserviço, todas as solicitações são roteadas para o mesmo número de porta que é **0**, porque o número da porta aleatória está sendo atribuído ao microsserviço depois de registrado no eureka. Como consequência, cada instância iniciada com o mesmo nome e o mesmo server.port=0 simplesmente substitui o registro anterior no eureka.
+No Eureka, se inciarmos uma instância com **0** para o número da porta, um recurso interno gera um número de porta aleatória para o microsserviço.
 
-Para evitar esse efeito, adicione a seguinte propriedade **eureka.instance.instance-id= ${spring.application.name}:${spring.application.instance_id:${random.value}}** ao seu arquivo de propriedades, para que cada instância que inicialize tenha um ID de instância exclusivo.
+Este recurso faz com que, quando usamos o **server.port=0** para atribuir um número de porta aleatória a um microsserviço, ao iniciar várias instâncias do mesmo microsserviço, todas as solicitações são roteadas para o mesmo número de porta, que é **0**. Como o número da porta aleatória é atribuído ao microsserviço depois de registrada a instância no eureka, temos um efeito indesejado onde, cada instância iniciada com o mesmo `nome` e o mesmo `server.port=0` simplesmente substitui o registro anterior, no servidor de descoberta.
+
+Para evitar esse efeito, adicione a seguinte propriedade **eureka.instance.instance-id= ${spring.application.name}:${spring.application.instance_id:${random.value}}** ao arquivo de propriedades do microsserviço, para que cada instância que inicialize tenha um ID de instância exclusivo no servidor de descoberta.
 
 ![Run Configuration Identifier](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Identifier.png)
 
