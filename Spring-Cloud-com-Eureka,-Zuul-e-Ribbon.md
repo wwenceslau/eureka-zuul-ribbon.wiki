@@ -57,17 +57,17 @@ No arquivo de configuração dos microsserviços de pedidos e clientes, devemos 
 3. Definindo a propriedade `ribbon.ConnectTimeout` informamos o tempo limite usado pelo Apache HttpClient;
 4. Definindo a propriedade `ribbon.ReadTimeout` informamos o tempo limite de leitura usado pelo Apache HttpClient;
 
-Além dessas propriedades que foram incluídas, a propriedade relacionada a porta `server.port` que será usada no servidor deve ser ajustada para `${PORT:0}`. Desta forma poderá identificar se o valor para a porta foi informado no momento da inicialização da aplicação ou se será definida aleatoriamente e automaticamente pelo eureka no momento do registro.
+Além dessas propriedades que foram incluídas, a propriedade relacionada a porta `server.port` que será usada no servidor, deve ser ajustada para `${PORT:0}`. Desta forma, poderá identificar se o valor para a porta foi informado no momento da inicialização da aplicação ou se será definida aleatoriamente e automaticamente pelo eureka, no momento do registro.
 
 
 ![Order service application](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Service%20Application.png)
 
-Após realizar as configurações será necessário alterar a classe **OrderServiceApplication.java** e **CustomerServiceApplication.java**, incluindo o bean do `RestTemplate `e adicionando a anotação `@LoadBalanced`. Isso informa ao **Spring Cloud** que queremos aproveitar o suporte ao balanceamento de carga fornecido, neste caso, pelo **Ribbon**.
+Após realizar as configurações, será necessário alterar as classes **OrderServiceApplication.java** e **CustomerServiceApplication.java**, incluindo o bean do `RestTemplate` e adicionando a anotação `@LoadBalanced`. Isso informa ao **Spring Cloud** que queremos aproveitar o suporte ao balanceamento de carga fornecido, neste caso, pelo **Ribbon**.
 
 
 ![Order controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Controller.png)
 
-Na classe de controlador do pedido e do cliente, **OrderController.java** e **CustomerController.java** respectivamente, vamos fazer a injeção de dependência do spring para o `RestTemplate `também informando a anotação `@LoadBalanced`.
+Nas classes controlador do pedido e do cliente, **OrderController.java** e **CustomerController.java**, vamos fazer a injeção de dependência do spring para o `RestTemplate`, também informando a anotação `@LoadBalanced`.
 
 ### Vamos aos primeiros testes
 
@@ -77,7 +77,7 @@ Para prosseguir com os testes, garanta que os passos iniciais devem ser executad
 2. Iniciar o servidor de descoberta `discovery-server`;
 3. Iniciar o servidor de proxy `gateway-server`;
 
-Com todas as aplicações rodando adequadamente, poderemos enviar solicitações HTTP para os microsserviços através do Zuul API Gateway.
+Com todas as aplicações rodando adequadamente, poderemos enviar solicitações HTTP para os microsserviços através do **Zuul API Gateway**.
 
 
 ![Run Config Change](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Run%20Configuration%20Change%20Port.png)
