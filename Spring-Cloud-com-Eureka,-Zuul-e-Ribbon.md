@@ -102,13 +102,13 @@ Continuando com o desenvolvimento do projeto, agora ajustamos o microsserviço d
 
 ![Customer Controller](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Customer%20Controller.png)
 
-Novamente, utilizando o **Run Configuration** do STS, podemos iniciar o microsserviço de cliente, informando portas diferentes para cada instância, incluindo a propriedade **PORT** com os valores para as portas que devem ser usadas.
+Novamente, utilizando o **Run Configuration** do STS, podemos iniciar o microsserviço de cliente, informando portas diferentes para cada instância, incluindo a propriedade **PORT** com os valores para as portas que devem ser usadas, mas no nosso teste precisamos apenas de uma instância ativa para consumir o microsserviço de pedido através dela.
 
 ![Eureka 2](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Eureka%20Server2.png)
 
-No dashboard do eureka, veremos para o microsserviço de cliente, um endpoint para cada porta informada, separadas por vírgula. Além disso, observe que o contador de **AMIs** do microsserviço aumentou, onde temos dois **AMIs** em execução.
+No dashboard do eureka, veremos para o microsserviço de cliente apenas um endpoint e para o de pedido, dois endpoints foram registrados, separadas por vírgula. Além disso, observe que o contador de **AMIs** do microsserviço de cliente registra apenas uma instância e o de pedido aumentou, onde temos dois **AMIs** em execução.
 
-Nos certificando de consumir os recursos dos microsserviços através do **Zuul**, executando através do browser o endpoint http://localhost:8763/**customer-service**/customer/order/active, estamos consumindo o microsserviço de pedido através do microsserviço de cliente e observamos abaixo que as portas mudam de acordo com a execução da requisição da mesma forma, indicando que o balanceamento de carga está funcionando. 
+Nos certificando de consumir os recursos dos microsserviços através do **Zuul**, executando através do browser o endpoint **http://localhost:8763/customer-service/customer/order/active**, estamos consumindo o `microsserviço de pedido` **{/order/active}** através do `microsserviço de cliente` **{localhost:8763/customer-service/customer}** e observamos abaixo que, as portas mudam de acordo com a execução da requisição, indicando que o balanceamento de carga está funcionando. 
 
 ![Order port 8101](https://github.com/wwenceslau/eureka-zuul-ribbon/blob/master/docs/Order%20Port%208101%20called%20customer.png)
 
