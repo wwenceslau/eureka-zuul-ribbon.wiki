@@ -20,7 +20,7 @@ Aqui, veremos ainda, como fazer as configurações básicas para que essas aplic
 
 Para garantir um ambiente satisfatório e otimizado, o tráfego de entrada de rede em uma nuvem é distribuído por um grupo de serviços. Esses serviços de back-end são referidos como farm de servidores ou pool de servidores. Com mais distribuição entre os servidores, há menos chances de lentidão devido a um servidor ficar sobrecarregado.
 
-Aplicações que tem elevado grau de solicitações diariamente, utilizam o recurso de balanceamento de carga que impede os servidores ficarem sobrecarregados quando há um estouro de solicitações. Um balanceador de carga envia estas solicitações de forma distribuída para servidores, que podem respondê-las com a máxima velocidade e desempenho.
+Aplicações que tem elevado grau de solicitações diariamente, utilizam o recurso de balanceamento de carga, que impede os servidores ficarem sobrecarregados quando há um estouro de solicitações. Um balanceador de carga envia estas solicitações de forma distribuída para servidores, que podem respondê-las com a máxima velocidade e desempenho.
 
 Na sua maioria, esses recursos são implementados e configurados, incluindo novos servidores no ambiente e tem o seu endereço IP e Porta registrados no lado do servidor de forma manual, o que deixa o processo trabalhoso e propenso a falhas, por alguma configuração errada.
 
@@ -30,9 +30,9 @@ Para resolver os problemas do balanceamento de cargas tradicional, foi criado o 
 
 Sabemos que na arquitetura de microsserviços, temos que desenvolver vários microsserviços e cada um deles poderá ter múltiplas instâncias no ecossistema, para garantir a máxima performance do ambiente. A complexidade de gerenciar essas várias instâncias foi superada utilizando o **padrão de registro e descoberta**. No nosso projeto, utilizamos o **Eureka da Netflix**, mas no framework **Spring Cloud** temos ainda o `Consul`, `Zookeeper`, entre outros. 
 
-Para um microsserviço se comunicar com outro, geralmente procura o registro desse serviço usando o cliente de descoberta, onde o servidor Eureka, retorna a lista de todas as instâncias do microsserviço de destino ao requisitante. Então, fica na responsabilidade do microsserviço requisitante escolher para qual instância enviar a solicitação.
+Para um microsserviço se comunicar com outro, geralmente procura o registro desse recurso usando o cliente de descoberta, onde o servidor Eureka, retorna a lista de todas as instâncias do microsserviço de destino, ao requisitante. Então, fica na responsabilidade do microsserviço requisitante escolher para qual instância enviar a solicitação.
 
-É aqui, onde entra o **balanceamento de carga do lado do cliente** que automaticamente lida com as complexidades em torno dessa situação e delega à instância apropriada de maneira balanceada.
+É aqui onde entra o **balanceamento de carga do lado do cliente**, que automaticamente lida com as complexidades em torno dessa situação e delega à instância apropriada de maneira balanceada.
 
 Como estamos utilizando o **Zuul API Gateway** e ele usa internamente o **Ribbon Load Balancer**, não há quase nada que precise ser feito para que esse balanceador de carga funcione.
 
@@ -40,9 +40,10 @@ Para entender como funciona os servidores de **descoberta** e **Gateway**, visit
 
 ## Vamos ao projeto
 
-No nosso projeto, estaremos criando dois microsserviços, um de **Pedidos** `(order-service)` e outro de **Clientes** `(customer-service)`, onde ao subirmos duas instâncias de cada um desses, serão registrados no servidor de descoberta e ficarão disponíveis para serem utilizados, sendo chamados pelos clientes através do nosso servidor de gateway zuul.
+No nosso projeto, estaremos criando dois microsserviços, um de **Pedidos** `(order-service)` e outro de **Clientes** `(customer-service)`, onde ao subirmos duas instâncias de cada um deles, serão registrados no servidor de descoberta e ficarão disponíveis para serem utilizados, sendo chamados pelos clientes através do nosso servidor de gateway zuul.
 
-Será o **Eureka** que terá o **Ribbon** incorporado, mas será através do **Zuul**, que irá carregar a lista das instâncias disponíveis no servidor de descoberta, o encaminhamento das solicitações dos clientes para o microsserviço requisitado, e será utilizando internamente o algoritmo [Round-robin](https://pt.wikipedia.org/wiki/Round-robin) pelo Ribbon para escalar qual das instâncias atenderá ao chamado.
+O **Eureka** terá o **Ribbon** incorporado e configurado, mas será através do **Zuul**, que carregará a lista das instâncias disponíveis no servidor de descoberta, onde o encaminhamento das solicitações dos clientes para o microsserviço irá acontecer. 
+O **Ribbon**, para escalar qual das instâncias atenderá ao chamado, utiliza internamente o algoritmo [Round-robin](https://pt.wikipedia.org/wiki/Round-robin).
 
 
 ## Configurando os microsserviços
