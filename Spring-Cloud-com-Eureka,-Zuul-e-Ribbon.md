@@ -138,7 +138,8 @@ Nos certificando de consumir os recursos dos microsserviços através do **Zuul*
 
 Para ter acesso a todos os fontes relacionados ao projeto, acessem o repositório no [GitHub](https://github.com/wwenceslau/eureka-zuul-ribbon).
 
-Referências:
+## Referências:
+
 **Spring Cloud:** https://spring.io/projects/spring-cloud
 
 **NetFlix OSS:** https://github.com/Netflix
