@@ -1,6 +1,5 @@
 Bem vindo a wiki do repositório eureka-zuul-ribbon!
 
-**AINDA EM EDIÇÃO**
 
 Projeto criado para demonstrar como, utilizando os recursos do framework **Spring Cloud**, construímos na nuvem, aplicativos distribuídos em uma arquitetura de microsserviços com balanceamento de carga.
 
