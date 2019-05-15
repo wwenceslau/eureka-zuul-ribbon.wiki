@@ -14,7 +14,7 @@ Construímos as seguintes aplicações:
 4. Microsserviço Order;
 5. Microsserviço Customer.
 
-Aqui veremos como fazer as configurações básicas para que essas aplicações trabalhem em conjunto utilizando os recursos do **Ribbon** que é um balanceador de carga do lado do cliente, que lhe dá muito mais controle sobre o comportamento de clientes HTTP e TCP.
+Aqui, veremos ainda, como fazer as configurações básicas para que essas aplicações trabalhem em conjunto utilizando os recursos do **Ribbon** que é um balanceador de carga do lado do cliente, que lhe dá muito mais controle sobre o comportamento de clientes HTTP e TCP.
 
 ### Balanceamento de Carga : Tradicional
 
